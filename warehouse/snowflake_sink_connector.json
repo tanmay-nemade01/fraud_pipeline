@@ -1,0 +1,23 @@
+{
+  "name": "snowflake-enriched-transactions-sink",
+  "config": {
+    "connector.class": "com.snowflake.kafka.connector.SnowflakeSinkConnector",
+    "tasks.max": "2",
+    "topics": "enriched_transactions",
+    "snowflake.url.name": "<account_identifier>.snowflakecomputing.com",
+    "snowflake.user.name": "<user>",
+    "snowflake.private.key": "<base64_pkcs8_private_key>",
+    "snowflake.database.name": "FRAUD_DB",
+    "snowflake.schema.name": "RAW",
+    "buffer.count.records": "10000",
+    "buffer.flush.time": "30",
+    "buffer.size.bytes": "5000000",
+    "snowflake.topic2table.map": "enriched_transactions:RAW_TXNS_VARIANT",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "errors.tolerance": "all",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}

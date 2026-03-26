@@ -1,0 +1,23 @@
+name: 'dbt_fraud'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_fraud'
+
+model-paths: ['models']
+seed-paths: ['seeds']
+test-paths: ['tests']
+macro-paths: ['macros']
+snapshot-paths: ['snapshots']
+
+clean-targets:
+  - 'target'
+  - 'dbt_packages'
+
+models:
+  dbt_fraud:
+    +materialized: view
+    silver:
+      +schema: analytics
+    gold:
+      +schema: analytics

@@ -1,0 +1,14 @@
+aiokafka==0.10.0
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+httpx==0.28.1
+pydantic==2.11.7
+faker==37.6.0
+python-dotenv==1.1.1
+numpy==2.3.2
+pandas==2.3.2
+scikit-learn==1.5.2
+imbalanced-learn==0.13.0
+xgboost==2.1.4
+joblib==1.5.2
+orjson==3.10.18

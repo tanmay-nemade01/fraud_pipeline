@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_merchant_risk
+    description: Merchant-level fraud aggregation for risk monitoring.
+    columns:
+      - name: merchant_id
+        tests:
+          - not_null
+
+  - name: review_queue
+    description: Human review queue containing suspected fraudulent transactions.
+    columns:
+      - name: transaction_id
+        tests:
+          - not_null
